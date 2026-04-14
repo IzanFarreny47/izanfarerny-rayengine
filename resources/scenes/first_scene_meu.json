@@ -1,0 +1,139 @@
+{
+  "viewportWidth": 800, 
+  "viewportHeight": 600,
+
+  "integrator": {
+    "type": "RAYCASTING",
+    "method": "ONLINE",
+    
+    "maxDepth": 0,
+    "raysPerPixel": 1,
+    "shadowEnabled": true,
+    "boundingBoxActivated": false,
+    
+    "backgroundEnabled": true,
+    "backgroundType": "COLOR",
+    "backgroundColorTop": [0.3, 0.5, 0.9],
+    "backgroundColorBottom": [1, 1, 1]
+  },
+
+  "materials": [
+    {
+      "name": "red",
+      "type": "LAMBERTIAN",
+      "shaderType": "BLINNPHONG",
+      "ka": [0.05, 0.05, 0.05],
+      "kd": [1.0, 0.0, 0.0],
+      "ks": [1.0, 1.0, 1.0],
+      "shininess": 5.0
+    },
+    {
+      "name": "yellow",
+      "type": "LAMBERTIAN",
+      "shaderType": "BLINNPHONG",
+      "ka": [0.05, 0.05, 0.05],
+      "kd": [0.8, 0.8, 0.0],
+      "ks": [1.0, 1.0, 1.0],
+      "shininess": 10.0
+    },
+    {
+      "name": "green",
+      "type": "LAMBERTIAN",
+      "shaderType": "BLINNPHONG",
+      "ka": [0.05, 0.05, 0.05],
+      "kd": [0.0, 0.8, 0.0],
+      "ks": [1.0, 1.0, 1.0],
+      "shininess": 100.0
+    },
+    {
+      "name": "blue",
+      "type": "LAMBERTIAN",
+      "shaderType": "BLINNPHONG",
+      "ka": [0.05, 0.05, 0.05],
+      "kd": [0.0, 0.0, 1.0],
+      "ks": [1.0, 1.0, 1.0],
+      "shininess": 500.0
+    }
+  ],
+
+  "objects": [
+    {
+      "name": "1",
+      "type": "SPHERE",
+      "material": "red",
+      "center": [0.0, 0.0, -5.0],
+      "radius": 1.0
+    },
+    {
+      "name": "2",
+      "type": "SPHERE",
+      "material": "yellow",
+      "center": [0.0, -101.0, -5.0],
+      "radius": 100.0
+    },    
+    {
+      "name": "3",
+      "type": "SPHERE",
+      "material": "green",
+      "center": [2.5, 0.5, -6.0],
+      "radius": 1.5
+    },   
+    {
+      "name": "4",
+      "type": "SPHERE",
+      "material": "blue",
+      "center": [-2.5, 0.5, -4.0],
+      "radius": 1.0
+    }
+  ],
+
+  "camera": {
+    "lookFrom": [0.0, 1.5, 5],
+    "lookAt": [0, 0, -2],
+    "vup": [0, 1, 0],
+    "vfov": 60.0,
+    "znear": 0.1,
+    "zfar": 100.0,
+    "aspectRatio": 2.111,
+    "pixelsX": 600
+  },
+
+  "lighting": {
+    "globalAmbientLight": [0.05, 0.05, 0.05],
+    "lights": [
+      {
+        "name": "llumBlanc",
+        "type": "POINTLIGHT",
+        "Ia": [0.1, 0.1, 0.1],
+        "Id": [0.8, 0.8, 0.8],
+        "Is": [1.0, 1.0, 1.0],
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "position": [0, 4, 2]
+      },
+      {
+        "name": "llumVermell",
+        "type": "POINTLIGHT",
+        "Ia": [0.05, 0.0, 0.0],
+        "Id": [0.6, 0.0, 0.0],
+        "Is": [1.0, 0.3, 0.3],
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "position": [-4, 3, 0]
+      },
+      {
+        "name": "llumBlau",
+        "type": "POINTLIGHT",
+        "Ia": [0.0, 0.0, 0.05],
+        "Id": [0.0, 0.0, 0.6],
+        "Is": [0.3, 0.3, 1.0],
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "position": [4, 2, 1]
+      }
+    ]
+  }
+}

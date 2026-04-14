@@ -1,0 +1,340 @@
+{
+  "viewportWidth": 800, 
+  "viewportHeight": 600,
+
+  "integrator": {
+    "type": "RAYTRACING",
+    "method": "ONLINE",
+    "maxDepth": 3,
+    "raysPerPixel": 1,
+    "shadowEnabled": true,
+    "boundingBoxActivated": false,
+    "backgroundEnabled": true,
+    "backgroundType": "COLOR",
+    "backgroundColorTop": [0.1, 0.1, 0.15],
+    "backgroundColorBottom": [0.2, 0.2, 0.25]
+  },
+
+  "materials": [
+    {
+      "name": "tapet_verd",
+      "type": "LAMBERTIAN",
+      "shaderType": "BLINNPHONG",
+      "ka": [0.05, 0.1, 0.05],
+      "kd": [0.1, 0.5, 0.2],
+      "ks": [0.1, 0.1, 0.1],
+      "shininess": 5.0
+    },
+    {
+      "name": "fusta_bandes",
+      "type": "LAMBERTIAN",
+      "shaderType": "BLINNPHONG",
+      "ka": [0.1, 0.05, 0.0],
+      "kd": [0.4, 0.2, 0.1],
+      "ks": [0.2, 0.2, 0.2],
+      "shininess": 10.0
+    },
+    {
+      "name": "fusta_pal",
+      "type": "LAMBERTIAN",
+      "shaderType": "BLINNPHONG",
+      "ka": [0.1, 0.1, 0.05],
+      "kd": [0.8, 0.7, 0.4],
+      "ks": [0.3, 0.3, 0.3],
+      "shininess": 15.0
+    },
+    {
+      "name": "metall_blanca",
+      "type": "METAL", "shaderType": "BLINNPHONG",
+      "ka": [0.2, 0.2, 0.2],
+      "kd": [0.9, 0.9, 0.9],
+      "ks": [0.8, 0.8, 0.8], 
+      "shininess": 64.0 
+    },
+    {
+      "name": "metall_groga", 
+      "type": "METAL",
+      "shaderType":"BLINNPHONG",
+      "ka": [0.1, 0.1, 0.0],
+      "kd": [0.9, 0.8, 0.1],
+      "ks": [0.8, 0.8, 0.8],
+      "shininess": 64.0 
+    },
+    {
+      "name": "metall_blava",
+      "type": "METAL",
+      "shaderType": "BLINNPHONG",
+      "ka": [0.0, 0.0, 0.1], 
+      "kd": [0.1, 0.2, 0.8],
+      "ks": [0.8, 0.8, 0.8],
+      "shininess": 64.0 
+    },
+    {
+      "name": "metall_vermella",
+      "type": "METAL",
+      "shaderType": "BLINNPHONG",
+      "ka": [0.1, 0.0, 0.0],
+      "kd": [0.8, 0.1, 0.1],
+      "ks": [0.8, 0.8, 0.8],
+      "shininess": 64.0
+    },
+    {
+      "name": "metall_lila",
+      "type": "METAL",
+      "shaderType": "BLINNPHONG",
+      "ka": [0.1, 0.0, 0.1],
+      "kd": [0.5, 0.1, 0.5],
+      "ks": [0.8, 0.8, 0.8],
+      "shininess": 64.0
+    },
+    {
+      "name": "metall_taronja",
+      "type": "METAL",
+      "shaderType": "BLINNPHONG",
+      "ka": [0.1, 0.05, 0.0],
+      "kd": [0.9, 0.4, 0.1],
+      "ks": [0.8, 0.8, 0.8],
+      "shininess": 64.0
+    },
+    {
+      "name": "metall_verda",
+      "type": "METAL",
+      "shaderType": "BLINNPHONG",
+      "ka": [0.0, 0.1, 0.0],
+      "kd": [0.1, 0.5, 0.2],
+      "ks": [0.8, 0.8, 0.8],
+      "shininess": 64.0
+    },
+    {
+      "name": "metall_marro",
+      "type": "METAL",
+      "shaderType": "BLINNPHONG",
+      "ka": [0.1, 0.05, 0.0],
+      "kd": [0.5, 0.2, 0.1],
+      "ks": [0.8, 0.8, 0.8],
+      "shininess": 64.0
+    },
+    {
+      "name": "metall_negra",
+      "type": "METAL",
+      "shaderType": "BLINNPHONG",
+      "ka": [0.02, 0.02, 0.02],
+      "kd": [0.1, 0.1, 0.1],
+      "ks": [0.8, 0.8, 0.8],
+      "shininess": 64.0
+    }
+  ],
+
+  "objects": [
+    {
+      "name": "Superficie_Tapet",
+      "type": "BOX",
+      "material": "tapet_verd",
+      "pmin": [-3.0, -0.2, -1.5],
+      "pmax": [3.0, 0.0, 1.5]
+    },
+    {
+      "name": "Banda_Superior",
+      "type": "BOX",
+      "material": "fusta_bandes",
+      "pmin": [-3.2, 0.0, -1.7],
+      "pmax": [3.2, 0.3, -1.5]
+    },
+    {
+      "name": "Banda_Inferior",
+      "type": "BOX",
+      "material": "fusta_bandes",
+      "pmin": [-3.2, 0.0, 1.5],
+      "pmax": [3.2, 0.3, 1.7]
+    },
+    {
+      "name": "Banda_Esquerra",
+      "type": "BOX",
+      "material": "fusta_bandes",
+      "pmin": [-3.2, 0.0, -1.5],
+      "pmax": [-3.0, 0.3, 1.5]
+    },
+    {
+      "name": "Banda_Dreta",
+      "type": "BOX",
+      "material": "fusta_bandes",
+      "pmin": [3.0, 0.0, -1.5],
+      "pmax": [3.2, 0.3, 1.5]
+    },
+    {
+      "name": "Pota_1",
+      "type": "BOX",
+      "material": "fusta_bandes",
+      "pmin": [-2.9, -2.0, -1.4],
+      "pmax": [-2.5, -0.2, -1.0]
+    },
+    {
+      "name": "Pota_2",
+      "type": "BOX",
+      "material": "fusta_bandes",
+      "pmin": [2.5, -2.0, -1.4],
+      "pmax": [2.9, -0.2, -1.0]
+    },
+    {
+      "name": "Pota_3",
+      "type": "BOX",
+      "material": "fusta_bandes",
+      "pmin": [-2.9, -2.0, 1.0],
+      "pmax": [-2.5, -0.2, 1.4]
+    },
+    {
+      "name": "Pota_4",
+      "type": "BOX",
+      "material": "fusta_bandes",
+      "pmin": [2.5, -2.0, 1.0],
+      "pmax": [2.9, -0.2, 1.4]
+    },
+    {
+      "name": "Tac_Billar",
+      "type": "BOX",
+      "material": "fusta_pal",
+      "pmin": [-2.8, 0.09, -0.02],
+      "pmax": [-1.7, 0.13, 0.02]
+    },
+    {
+      "name": "Bola_Blanca",
+      "type": "SPHERE",
+      "material": "metall_blanca",
+      "center": [-1.5, 0.111, 0.0],
+      "radius": 0.1
+    },
+    {
+      "name": "B_1",
+      "type": "SPHERE",
+      "material": "metall_groga",
+      "center": [1.0, 0.111, 0.0],
+      "radius": 0.1
+    },
+    {
+      "name": "B_2",
+      "type": "SPHERE",
+      "material": "metall_blava",
+      "center": [1.18, 0.111, -0.1],
+      "radius": 0.1
+    },
+    {
+      "name": "B_3",
+      "type": "SPHERE",
+      "material": "metall_vermella",
+      "center": [1.18, 0.111, 0.1],
+      "radius": 0.1
+    },
+    {
+      "name": "B_4",
+      "type": "SPHERE",
+      "material": "metall_lila",
+      "center": [1.36, 0.111, -0.2],
+      "radius": 0.1
+    },
+    {
+      "name": "B_8",
+      "type": "SPHERE",
+      "material": "metall_negra",
+      "center": [1.36, 0.111, 0.0],
+      "radius": 0.1
+    },
+    {
+      "name": "B_5",
+      "type": "SPHERE",
+      "material": "metall_taronja",
+      "center": [1.36, 0.111, 0.2],
+      "radius": 0.1
+    },
+    {
+      "name": "B_6",
+      "type": "SPHERE",
+      "material": "metall_verda",
+      "center": [1.54, 0.111, -0.3],
+      "radius": 0.1
+    },
+    {
+      "name": "B_7",
+      "type": "SPHERE",
+      "material": "metall_marro",
+      "center": [1.54, 0.111, -0.1],
+      "radius": 0.1
+    },
+    {
+      "name": "B_9",
+      "type": "SPHERE",
+      "material": "metall_groga",
+      "center": [1.54, 0.111, 0.1],
+      "radius": 0.1
+    },
+    {
+      "name": "B_10",
+      "type": "SPHERE",
+      "material": "metall_blava",
+      "center": [1.54, 0.111, 0.3],
+      "radius": 0.1
+    },
+    {
+      "name": "B_11",
+      "type": "SPHERE",
+      "material": "metall_vermella",
+      "center": [1.72, 0.111, -0.4],
+      "radius": 0.1
+    },
+    {
+      "name": "B_12",
+      "type": "SPHERE",
+      "material": "metall_lila",
+      "center": [1.72, 0.111, -0.2],
+      "radius": 0.1
+    },
+    {
+      "name": "B_13",
+      "type": "SPHERE",
+      "material": "metall_taronja",
+      "center": [1.72, 0.111, 0.0],
+      "radius": 0.1
+    },
+    {
+      "name": "B_14",
+      "type": "SPHERE",
+      "material": "metall_verda",
+      "center": [1.72, 0.111, 0.2],
+      "radius": 0.1
+    },
+    {
+      "name": "B_15",
+      "type": "SPHERE",
+      "material": "metall_marro",
+      "center": [1.72, 0.111, 0.4],
+      "radius": 0.1
+    }
+  ],
+
+  "camera": {
+    "lookFrom": [0.0, 4.0, 6.0],
+    "lookAt": [0.0, 0.0, 0.0],
+    "vup": [0, 1, 0],
+    "vfov": 55.0,
+    "znear": 0.1,
+    "zfar": 100.0,
+    "aspectRatio": 1.333,
+    "pixelsX": 800
+  },
+  
+  "lighting": {
+    "globalAmbientLight": [0.2, 0.2, 0.2],
+    "lights" : [
+      {
+        "name": "Llum_Central_Billar",
+        "type": "POINTLIGHT",
+        "Ia": [0.2, 0.2, 0.2],
+        "Id": [0.8, 0.8, 0.8],
+        "Is": [1.0, 1.0, 1.0],
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "position": [0.0, 4.0, 0.0]
+      }
+    ]
+  }
+}

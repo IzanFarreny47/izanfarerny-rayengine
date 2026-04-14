@@ -1,0 +1,199 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+' ===== Math =====
+
+
+class AppTracerMain {
+
+}
+
+AppTracerMain ..> Controller
+AppTracerMain -right-> GUITracerToy
+
+
+GUITracerToy-down->Setup
+GUITracerToy ..>Controller
+
+class Controller {
+
+}
+
+Controller -right-> Setup
+Controller --> Renders.Renderer
+Controller --> Scene.Scene
+
+
+class Setup {
+
+}
+
+Renders.Renderer --> Scene.Scene: "uses"
+package Renders {
+
+class Renderer {
+ +integrator: shared_ptr<Integrator>
+ +render(..)
+ }
+class IntegratorSetup {
+}
+interface Integrator {
+  +trace(Ray, Scene, IntegratorSetup):vec3
+}
+class RayCasting {
+}
+Renderer --> Integrator: "contains"
+Integrator .left.> IntegratorSetup: "uses"
+RayCasting -up-|> Integrator: "implements"
+}
+
+Setup --> IntegratorSetup: "contains"
+
+
+package Utilities {
+class HitData {
+  +position: vec3
+  +normal: vec3
+  +t: float
+  +mat: Material
+}
+interface Hittable {
+  +hit(ray: Ray, hit: HitData): bool
+  +hitAny(ray: Ray): bool
+}
+
+class Ray
+class Image
+class HitData
+
+Hittable .up.> HitData: "uses"
+Hitable ..> Ray: "uses"
+}
+
+
+' ===== Scene =====
+package Scene {
+class Scene {
+  +objects : List<Object>
+  +lights  : List<Light>
+  +camera  : Camera
+  +globalAmbientLight: vec3
+  +hit(ray: Ray, hit: HitData): bool
+  +hitAny(ray: Ray): bool
+  +computeLocalLighting(ray: Ray, hit: HitData, shadowEnabled: bool): vec3;
+
+
+
+}
+
+package GeometricObjects{
+class Sphere {
+  +hit(ray: Ray, hit: HitData): bool
+  +hitAny(ray: Ray): bool
+}
+
+' ===== Object =====
+class Object {
+  -geometry : Geometry
+  -material : Material
+  +hit(ray: Ray, hit: HitData): bool
+  +hitAny(ray: Ray): bool
+}
+
+Object <|-- Sphere
+
+}
+' ===== Shader =====
+
+package Shaders {
+interface Shader {
+  +computeLocalModel(ray:Ray, point:vec3,
+                     normal:vec3, ...): vec3
+}
+
+class ColorShader {
+  -kd : vec3
+  +computeLocalModel(ray:Ray, point:vec3,
+                       normal:vec3, ...): vec3
+}
+
+class NormalShader {
+  +computeLocalModel(ray:Ray, point:vec3,
+                       normal:vec3, ...): vec3
+}
+
+class DiffuseShader {
+  -ka : vec3
+  -kd : vec3
+  +computeLocalModel(ray:Ray, point:vec3,
+                      normal:vec3, ...): vec3
+}
+
+Shader <|-- ColorShader
+Shader <|-- DiffuseShader
+Shader <|-- NormalShader
+}
+
+' ===== Material =====
+
+package Materials {
+abstract class Material {
+ +Shader : Shader
+ +ambient   : vec3
+ +diffuse: vec3
+ +specular: vec3
+ +shininess: vec3
+  +scatter(in: Ray, hit: HitData,
+           out: Ray, attenuation: vec3): bool
+}
+
+class Lambertian {
++scatter(in: Ray, hit: HitData,
+         out: Ray, attenuation: vec3): bool
+}
+
+Material <|-- Lambertian
+}
+
+Materials.Material *-- Shaders.Shader: "contains"
+
+
+' ===== Camera =====
+class Camera {
++position: vec3
++direction: vec3
++vrp: vec3
++up: vec3
++fov: float
++znear: float
++zfar: float
+
+}
+class Light {
+ +ambient: vec3
+ +diffuse: vec3
+ +specular: vec3
+}
+
+Scene *-- Camera: "contains"
+Scene *-- "*" Light: "contains"
+Scene *-left- "*" Object: "contains"
+
+Object *-down- Material: "contains"
+}
+
+
+
+package Resources {
+class DataService
+}
+
+
+ Scene.Scene -up-|> Utilities.Hittable : "implements"
+ Scene.GeometricObjects.Object -up-|>  Utilities.Hittable : "implements"
+
+GUITracerToy .right.> Resources.DataService: uses
+
+
+
+@enduml

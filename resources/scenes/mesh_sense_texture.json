@@ -1,0 +1,68 @@
+{
+  "viewportWidth": 800, 
+  "viewportHeight": 600,
+
+  "integrator": {
+    "type": "RAYCASTING",
+    "method": "ONLINE",
+    
+    "maxDepth": 0,
+    "raysPerPixel": 1,
+    "shadowEnabled": false,
+    "boundingBoxActivated": false,
+    
+    "backgroundEnabled": true,
+    "backgroundType": "TEXTURE",
+    "backgroundImage": "./images/images2D/desert.jpg"
+  },
+
+  "materials": [
+    {
+      "name": "defaultMaterial",
+      "type": "LAMBERTIAN",
+      "shaderType": "BLINNPHONG",
+      "file": "./images/images2D/pintura.jpg",
+      "ka": [0.2, 0.2, 0.2],
+      "kd": [1.0, 0.0, 0.0],
+      "ks": [1.0, 1.0, 1.0],
+      "shininess": 10.0
+    }
+  ],
+
+  "objects": [
+    {
+      "name": "defaultObject",
+      "type": "MESH",
+      "material": "defaultMaterial",
+      "file": "./objects/cube.obj"
+    }
+  ],
+
+  "camera": {
+    "lookFrom": [0.0, 0.0, 5],
+    "lookAt": [0, 0, 0],
+    "vup": [0, 1, 0],
+    "vfov": 90.00,
+    "znear": 0.1,
+    "zfar": 100.0,
+    "aspectRatio": 2.111,
+    "pixelsX": 600
+  },
+  
+  "lighting": {
+    "globalAmbientLight": [ 0.8, 0.8, 0.8],
+    "lights" : [
+      {
+        "name": "defaultLight",
+        "type": "POINTLIGHT",
+        "Ia": [0.3, 0.3, 0.3],
+        "Id": [0.7, 0.7, 0.7],
+        "Is": [1.0, 1.0, 1.0],
+        "a": 0.5,
+        "b": 0.0,
+        "c": 0.01,
+        "position": [2, 8, 1]
+      }
+    ]
+  }
+}

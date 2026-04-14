@@ -1,0 +1,120 @@
+{
+  "name": "sword",
+  "type": "VIRTUAL",
+  "viewportWidth": 800, 
+  "viewportHeight": 600,
+
+  "integrator": {
+    "type": "RAYCASTING",
+    "method": "ONLINE",
+    "maxDepth": 1,
+    "raysPerPixel": 1,
+    "shadowEnabled": true,
+    "backgroundEnabled": true,
+    "backgroundType": "COLOR",
+    "backgroundImage": "/images/background.jpg",
+    "backgroundColorTop": [0.5, 0.7, 1],
+    "backgroundColorBottom": [ 1, 1, 1]
+  },
+
+  "materials": [
+    {
+      "name": "red",
+      "type": "LAMBERTIAN",
+      "shaderType": "DIFFUSE",
+      "ka": [0.2, 0.2, 0.2],
+      "kd": [1.0, 0.0, 0.0],
+      "ks": [1.0, 1.0, 1.0],
+      "shininess": 10.0
+    },
+    {
+      "name": "yellow",
+      "type": "LAMBERTIAN",
+      "shaderType": "DIFFUSE",
+
+      "ka": [0.2, 0.2, 0.2],
+      "kd": [0.8, 0.8, 0.0],
+      "ks": [1.0, 1.0, 1.0],
+      "shininess": 10.0
+    },
+    {
+      "name": "green",
+      "type": "LAMBERTIAN",
+      "shaderType": "DIFFUSE",
+
+      "ka": [0.2, 0.2, 0.2],
+      "kd": [0.0, 1.0, 0.0],
+      "ks": [1.0, 1.0, 1.0],
+      "shininess": 10.0
+    },
+    {
+      "name": "blue",
+      "type": "LAMBERTIAN",
+      "shaderType": "DIFFUSE",
+
+      "ka": [0.2, 0.2, 0.2],
+      "kd": [0.0, 0.0, 1.0],
+      "ks": [1.0, 1.0, 1.0],
+      "shininess": 10.0
+    }
+  ],
+
+  "objects": [
+    {
+      "name": "Pedestal",
+      "type": "MESH",
+      "material": "red",
+      "file": "./objects/pedestal.obj",
+      "bbox_enabled": true
+    },
+    {
+      "name": "Blade",
+      "type": "MESH",
+      "material": "yellow",
+      "file": "./objects/sword_blade.obj",
+      "bbox_enabled": true
+    },
+    {
+      "name": "Hilt",
+      "type": "MESH",
+      "material": "green",
+      "file": "./objects/sword_hilt.obj",
+      "bbox_enabled": true
+    },
+    {
+      "name": "Handle",
+      "type": "MESH",
+      "material": "blue",
+      "file": "./objects/sword_handle.obj",
+      "bbox_enabled": true
+    }
+  ],
+
+  "camera": {
+    "lookFrom": [1, 1.7, 3],
+    "lookAt": [-0.4, 0.1, -1],
+    "vup": [0, 1, 0],
+    "vfov": 50.00,
+    "znear": 0.1,
+    "zfar": 100.0,
+    "aspectRatio": 2.111,
+    "pixelsX": 600
+  },
+
+  "lighting": {
+    "globalAmbientLight": [ 0.7, 0.7, 0.7],
+    "lights" : [
+      {
+        "name": "Light1",
+        "type": "POINTLIGHT",
+        "Ia": [0.3, 0.3, 0.3],
+        "Id": [0.7, 0.7, 0.7],
+        "Is": [1.0, 1.0, 1.0],
+        "a": 0.5,
+        "b": 0.0,
+        "c": 0.01,
+        "position": [2, 8, 1]
+      }
+    ]
+  }
+}

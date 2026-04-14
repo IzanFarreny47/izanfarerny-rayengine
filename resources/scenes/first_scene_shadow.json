@@ -1,0 +1,125 @@
+{
+  "viewportWidth": 800, 
+  "viewportHeight": 600,
+
+  "integrator": {
+    "type": "RAYCASTING",
+    "method": "ONLINE",
+    
+    "maxDepth": 0,
+    "raysPerPixel": 1,
+    "shadowEnabled": true,
+    "boundingBoxActivated": false,
+    
+    "backgroundEnabled": true,
+    "backgroundType": "COLOR",
+    "backgroundColorTop": [0.5, 0.7, 1],
+    "backgroundColorBottom": [ 1, 1, 1]
+  },
+
+  "materials": [
+    {
+      "name": "red",
+      "type": "LAMBERTIAN",
+      "shaderType": "NORMAL",
+      "ka": [0.2, 0.2, 0.2],
+      "kd": [1.0, 0.0, 0.0],
+      "ks": [1.0, 1.0, 1.0],
+      "shininess": 10.0
+    },
+    {
+      "name": "yellow",
+      "type": "LAMBERTIAN",
+      "shaderType": "NORMAL",
+
+      "ka": [0.2, 0.2, 0.2],
+      "kd": [0.8, 0.8, 0.0],
+      "ks": [1.0, 1.0, 1.0],
+      "shininess": 10.0
+    },
+    {
+      "name": "green",
+      "type": "LAMBERTIAN",
+      "shaderType": "NORMAL",
+
+      "ka": [0.2, 0.2, 0.2],
+      "kd": [0.0, 1.0, 0.0],
+      "ks": [1.0, 1.0, 1.0],
+      "shininess": 10.0
+    },
+    {
+      "name": "blue",
+      "type": "LAMBERTIAN",
+      "shaderType": "NORMAL",
+
+      "ka": [0.2, 0.2, 0.2],
+      "kd": [0.0, 0.0, 1.0],
+      "ks": [1.0, 1.0, 1.0],
+      "shininess": 10.0
+    }
+
+  ],
+
+  "objects": [
+    {
+      "name": "1",
+      "type": "SPHERE",
+      "material": "red",
+      
+      "center": [0.0, 0.0, -5.0],
+      "radius": 1.0
+    },
+    {
+      "name": "2",
+      "type": "SPHERE",
+      "material": "yellow",
+      
+      "center": [0.0, -100.5, -5.0],
+      "radius": 100.0
+    },    
+    {
+      "name": "3",
+      "type": "SPHERE",
+      "material": "green",
+      
+      "center": [2.0, 1.0, -6.0],
+      "radius": 1.5
+    },   
+    {
+      "name": "4",
+      "type": "SPHERE",
+      "material": "blue",
+      
+      "center": [-2.0, 1.0, -4.0],
+      "radius": 1.0
+    }
+  ],
+
+  "camera": {
+    "lookFrom": [0.873, 0.992, 9.444],
+    "lookAt": [0, 0, 0],
+    "vup": [0, 1, 0],
+    "vfov": 46.00,
+    "znear": 0.1,
+    "zfar": 100.0,
+    "aspectRatio": 2.111,
+    "pixelsX": 600
+  },
+
+  "lighting": {
+    "globalAmbientLight": [ 0.8, 0.8, 0.8],
+    "lights" : [
+      {
+        "name": "defaultLight",
+        "type": "POINTLIGHT",
+        "Ia": [0.3, 0.3, 0.3],
+        "Id": [0.5, 0.5, 0.5],
+        "Is": [1.0, 1.0, 1.0],
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "position": [2.579, 5, 0]
+      }
+    ]
+  }
+}

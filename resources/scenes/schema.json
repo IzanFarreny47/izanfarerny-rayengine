@@ -1,0 +1,99 @@
+{
+  "viewportWidth": 800, 
+  "viewportHeight": 600,
+
+  "integrator": {
+    "type": "<The integrator class name - RAYCASTING, RAYTRACING, PATHTRACING, RAYMARCHING> ",
+    "method": "<The integrator method - ONLINE or ANIMATION>",
+    
+    "maxDepth": 0,
+    "raysPerPixel": 1,
+    "shadowEnabled": false,
+    "boundingBoxActivated": false,
+    
+    "backgroundEnabled": true,
+    "backgroundType": "<Background type: COLOR or TEXTURE>",
+    "backgroundImage": "<Requried of TEXTURE - path starts from resources - example: /images/background.jpg",
+    "backgroundColorTop": [0.5, 0.7, 1],
+    "backgroundColorBottom": [ 1, 1, 1]
+  },
+
+  "materials": [
+    {
+      "name": "<Unique Material name>",
+      "type": "<The material class name - LAMBERTIAN, METAL, TRANSPARENT, MATERIALTEXTURA>",
+      "shaderType": "<The shader class name - COLOR, NORMAL, DIFFUSE, DEPTH, TOON, GOURAUD, PHONG, BLINNPHONG, TEXTURE>",
+
+      "ka": [0.7, 0.2, 0.2],
+      "kd": [0.7, 0.2, 0.2],
+      "ks": [1.0, 1.0, 1.0],
+      "shininess": 30.0,
+
+      "kt": [0.15, 0.15, 0.15],
+      "nut": 0.0,
+
+      "file": "<Required if TEXTURE - path starts from resources - example: /images/texture.jpg"
+    }
+  ],
+
+  "objects": [
+    {
+      "name": "<Unique object name>",
+      "type": "<The object class name - SPHERE, PLANE, TRIANGLE, BOX, MESH>",
+      "material": "<Material name to be used with this object>",
+      
+      "center": [0.0, -0.1, 0.0],
+      "radius": 0.4,
+      
+      "point": [0.0, 0.0, 0.0],
+      "normal": [0.0, 1.0, 0.0],
+      
+      "v0": [0.0, 0.0, 0.0],
+      "v1": [1.0, 0.0, 0.0], 
+      "v2": [0.0, 1.0, 0.0],
+      
+      "pmin": [0.0, 0.0, 0.0],
+      "pmax": [1.0, 1.0, 1.0],
+      
+      "objFileName": "<Required if MESH - path starts from resources - example: /objects/cube.obj>",
+      
+      "bbox_enabled": true
+    }
+  ],
+
+  "camera": {
+    "lookFrom": [1.5, 1.5, 3],
+    "lookAt": [0, 0, -1],
+    "vup": [0, 1, 0],
+    "vfov": 90.00,
+    "znear": 0.01,
+    "zfar": 100.0,
+    "aspectRatio": 2.111,
+    "pixelsX": 600
+  },
+
+  "lighting": {
+    "globalAmbientLight": [ 0.8, 0.8, 0.8],
+    "lights" : [
+      {
+        "name": "<Light name>",
+        "type": "<The light class name - POINTLIGHT, DIRECTIONALLIGHT, SPOTLIGHT, AREALIGHT>",
+        
+        "Ia": [0.3, 0.3, 0.3],
+        "Id": [0.7, 0.7, 0.7],
+        "Is": [1.0, 1.0, 1.0],
+        "a": 0.5,
+        "b": 0.0,
+        "c": 0.01,
+        "position": [2, 8, 1],
+        
+        "direction": [0, -1, 0],
+        
+        "cutoff": 30.0,
+        "exponent": 1.0,
+        
+        "numsublights": 1
+      }
+    ]
+  }
+}

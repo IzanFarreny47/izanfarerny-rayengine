@@ -1,0 +1,88 @@
+{
+  "viewportWidth": 800, 
+  "viewportHeight": 600,
+
+  "integrator": {
+    "type": "RAYCASTING",
+    "method": "ONLINE",
+    
+    "maxDepth": 0,
+    "raysPerPixel": 1,
+    "shadowEnabled": false,
+    "boundingBoxActivated": false,
+    
+    "backgroundEnabled": true,
+    "backgroundType": "COLOR",
+    "backgroundImage": "/images/background.jpg",
+    "backgroundColorTop": [0.5, 0.7, 1],
+    "backgroundColorBottom": [ 1, 1, 1]
+  },
+
+  "materials": [
+    {
+      "name": "defaultMaterial",
+      "type": "LAMBERTIAN",
+      "shaderType": "COLOR",
+
+      "ka": [0.7, 0.2, 0.2],
+      "kd": [0.8, 0.8, 0.8],
+      "ks": [1.0, 1.0, 1.0],
+      "shininess": 30.0
+    }
+  ],
+
+  "objects": [
+{
+      "name": "Head",
+      "type": "SPHERE",
+      "material": "defaultMaterial",
+      "center": [0.0, 0.55, 0.0],
+      "radius": 0.25,
+      "bbox_enabled": false
+    },
+    {
+      "name": "Body",
+      "type": "SPHERE",
+      "material": "defaultMaterial",
+      "center": [0.0, -0.1, 0.0],
+      "radius": 0.4,
+      "bbox_enabled": false
+    },
+    {
+      "name": "Ground",
+      "type": "SPHERE",
+      "material": "defaultMaterial",
+      "center": [0.0,-100.5,-1.0],
+      "radius": 100.0,
+      "bbox_enabled": false
+    }
+  ],
+
+  "camera": {
+    "lookFrom": [0.0, 0.0, 5],
+    "lookAt": [0, 0, 0],
+    "vup": [0, 1, 0],
+    "vfov": 90.00,
+    "znear": 0.1,
+    "zfar": 100.0,
+    "aspectRatio": 2.111,
+    "pixelsX": 600
+  },
+
+  "lighting": {
+    "globalAmbientLight": [ 0.8, 0.8, 0.8],
+    "lights" : [
+      {
+        "name": "defaultLight",
+        "type": "POINTLIGHT",
+        "Ia": [0.3, 0.3, 0.3],
+        "Id": [0.7, 0.7, 0.7],
+        "Is": [1.0, 1.0, 1.0],
+        "a": 0.5,
+        "b": 0.0,
+        "c": 0.01,
+        "position": [2, 8, 1]
+      }
+    ]
+  }
+}

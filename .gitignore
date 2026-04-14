@@ -1,0 +1,56 @@
+# 📂 Omet la carpeta de compilació
+build/
+Build/
+out/
+imgui.ini
+
+# 🔹 Fitxers de CMake generats automàticament
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+CMakePresets.json
+
+# 🔹 Binàris i objectes de compilació
+*.o
+*.obj
+*.so
+*.dylib
+*.dll
+*.a
+*.lib
+*.exe
+
+# 🔹 Fitxers de depuració
+*.log
+*.pch
+*.pdb
+*.tmp
+*.swp
+*.swo
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.user
+
+# 🔹 Fitxers d'editor de codi
+.vscode/
+.idea/
+*.iml
+
+# 🔹 Fitxers de sistema operatiu
+.DS_Store
+Thumbs.db
+
+
+
+# Ignorar ejecutables y temporales
+*.exe
+*.obj
+*.pdb
+*.ilk
+
+# Ignorar configuraciones de tu editor de código local
+.vscode/
+.vs/
+.idea/
